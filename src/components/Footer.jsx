@@ -11,6 +11,6 @@ function Footer() {
                     </Col>
                 </Row>
             </Container>
-        </footer>)
+        </footer >)
 }
-export default Footer
+export default Footer 

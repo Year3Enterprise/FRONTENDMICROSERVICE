@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Form, Button, Row, Col } from 'react-bootstrap'
 import FormContainer from '../components/FormContainer'
 import Loader from '../components/Loader'
-import { useLoginMutation } from '../slices/userApiSlice'
+import { useLoginMutation } from '../slices/usersApiSlice'
 import { setCredentials } from '../slices/authSlice'
 import { toast } from 'react-toastify'
 
@@ -19,13 +19,11 @@ function LoginScreen() {
     const { search } = useLocation();
     const sp = new URLSearchParams(search);
     const redirect = sp.get('redirect') || '/';
-
     useEffect(() => {
         if (userInfo) {
             navigate(redirect)
         }
     }, [userInfo, redirect, navigate])
-
     const sumitHandler = async (e) => {
         e.preventDefault()
         // console.log('submit') 
@@ -37,7 +35,6 @@ function LoginScreen() {
             toast.error(err?.data?.message || err.error)
         }
     }
-
     return (
         <FormContainer>
             <h1>Sign In</h1>

@@ -14,7 +14,6 @@ function ProductScreen() {
             <Row>
                 <Col md={6}>
                     <Image src={product.image} alt={product.name} fluid />
-
                 </Col>
                 <Col md={3}>
                     <ListGroup variant='flush'>
@@ -54,7 +53,6 @@ function ProductScreen() {
                             <ListGroup.Item>
                                 <Button className='btn-block' type='button'
                                     disabled={product.countInStock === 0}>
-
                                     Add to Cart
                                 </Button>
                             </ListGroup.Item>

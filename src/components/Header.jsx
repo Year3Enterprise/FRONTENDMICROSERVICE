@@ -4,19 +4,16 @@ import { FaShoppingCart, FaUser } from 'react-icons/fa'
 import logo from '../assets/logo.jpeg'
 import { LinkContainer } from 'react-router-bootstrap'
 import { useSelector } from 'react-redux'
-import { useLogoutMutation } from '../slices/userApiSlice'
+import { useLogoutMutation, useGetUserQuery } from '../slices/usersApiSlice'
 import { logout } from '../slices/authSlice'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
-
 function Header() {
     const { userInfo } = useSelector(state => state.auth)
-
     const dispatch = useDispatch()
     const navigate = useNavigate()
-
     const [logoutApiCall] = useLogoutMutation()
-
+    const { data: users } = useGetUserQuery();
     const logoutHandler = async () => {
         try {
             await logoutApiCall().unwrap();
@@ -26,21 +23,23 @@ function Header() {
             console.log(err);
         }
     }
-
     return (
         <header>
             <Navbar bg="dark" variant="dark" expand="lg" collapseOnSelect>
                 <Container>
-                    <LinkContainer to="/">
+                    <LinkContainer to='/'>
                         <Navbar.Brand>
-                            <img src={logo} alt='ShopMe' width='80' height='80' style={{ borderRadius: '50%', marginRight: '10px' }} />
+                            <img src={logo} alt='ShopMe' width='80' height='80' style={{
+                                borderRadius:
+                                    '50%', marginRight: '10px'
+                            }} />
                             ShopmeApp
                         </Navbar.Brand>
                     </LinkContainer>
                     <Navbar.Toggle aria-controls="basic-navbar-nav" />
                     <Navbar.Collapse id="basic-navbar-nav">
                         <Nav className="ms-auto">
-                            <LinkContainer to="/cart">
+                            <LinkContainer to='/cart'>
                                 <Nav.Link>
                                     <FaShoppingCart /> Cart
                                 </Nav.Link>
@@ -61,6 +60,23 @@ function Header() {
                                     </Nav.Link>
                                 </LinkContainer>
                             )}
+
+                            {
+                                userInfo && userInfo.user.authorities.some(auth =>
+                                    auth.authority === 'Admin') && (
+                                    <NavDropdown title='Admin' id='adminmenu'>
+                                        <LinkContainer to='/admin/productlist'>
+                                            <NavDropdown.Item>Products</NavDropdown.Item>
+                                        </LinkContainer>
+                                        <LinkContainer to='/admin/userlist'>
+                                            <NavDropdown.Item>Users</NavDropdown.Item>
+                                        </LinkContainer>
+                                        <LinkContainer to='/admin/orderlist'>
+                                            <NavDropdown.Item>Orders</NavDropdown.Item>
+                                        </LinkContainer>
+                                    </NavDropdown>
+                                )
+                            }
                         </Nav>
                     </Navbar.Collapse>
                 </Container>
@@ -68,4 +84,4 @@ function Header() {
         </header>
     )
 }
-export default Header
+export default Header 
